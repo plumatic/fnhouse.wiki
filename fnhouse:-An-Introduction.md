@@ -1,17 +1,17 @@
-![fnhouse!](https://raw.github.com/wiki/prismatic/fnhouse/images/fnhouse.jpg)
+![fnhouse!](https://raw.github.com/wiki/plumatic/fnhouse/images/fnhouse.jpg)
 # fnhouse: Where Web Handlers Get Their Jollies
 
-*tl;dr: We are releasing [fnhouse](https://github.com/prismatic/fnhouse), a
-small library that builds on top of [Schema](https://github.com/prismatic/schema) and
-[Plumbing](https://github.com/prismatic/plumbing) in order to easily build web
+*tl;dr: We are releasing [fnhouse](https://github.com/plumatic/fnhouse), a
+small library that builds on top of [Schema](https://github.com/plumatic/schema) and
+[Plumbing](https://github.com/plumatic/plumbing) in order to easily build web
 handlers that explicitly declare their inputs and dependencies and validate input
 and output data (coercing it when necessary).
 Join the discussion on Hacker News and let us know what you think.*
 
 As announced in our Clojure/West talk,
-we are releasing [fnhouse](https://github.com/prismatic/fnhouse), a small open-source project that
-builds on top of our [Schema](https://github.com/prismatic/schema)
-and [Plumbing](https://github.com/prismatic/plumbing) libraries.  fnhouse makes it
+we are releasing [fnhouse](https://github.com/plumatic/fnhouse), a small open-source project that
+builds on top of our [Schema](https://github.com/plumatic/schema)
+and [Plumbing](https://github.com/plumatic/plumbing) libraries.  fnhouse makes it
 easy to build well-documented and safe web APIs out of lightly
 annotated Clojure functions.
 
@@ -60,7 +60,7 @@ We are also excited to announce the soon-to-be-released Coax,
 Fnhouse handlers are annotated with Schema so that they are safe from the get-go.
 Any web service that serves requests issued by clients out in the wild must be
   robust to noisy inputs.
-[Schema](https://github.com/prismatic/schema) is a
+[Schema](https://github.com/plumatic/schema) is a
   powerful library that allows you to naturally describe the shape of input data using Clojure's native data structures.
   Beyond simply providing a nice annotation tool,
     Schema can validate that data is of the correct form at runtime.
@@ -76,8 +76,8 @@ For example, here is a simple Schema:
 ```
 
 Fnhouse handlers are implemented in terms of keyword functions.
-In the [Plumbing](https://github.com/prismatic/plumbing) library,
-  we introduced the keyword function macro, [defnk](https://github.com/Prismatic/plumbing#bring-on-defnk).
+In the [Plumbing](https://github.com/plumatic/plumbing) library,
+  we introduced the keyword function macro, [defnk](https://github.com/plumatic/plumbing#bring-on-defnk).
 Keyword functions provide a nice syntax for safely destructuring values from nested maps with keyword keys.
 Keyword functions integrate with Schema
   to support annotations describing the type of the inputs.
@@ -223,7 +223,7 @@ The fnhouse routing library works right out of the box.
 ### Schema Coercion
 
 We showed in the
-    [latest update to Schema (0.2.0)](http://blog.getprismatic.com/blog/2014/1/4/schema-020-back-with-clojurescript-data-coercion)
+    [latest update to Schema (0.2.0)](http://plumatic.github.io//schema-0-2-0-back-with-clojurescript-data-coercion)
       how data could be coerced into the desired format using the magic of Schema transformations.
     With fnhouse, we bring the power of Schema coercion to web handlers
       using a special Schema coercion middleware
